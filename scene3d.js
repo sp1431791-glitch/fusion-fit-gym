@@ -708,6 +708,10 @@ export function createScene({ canvas, onFrame, onQuality, onError }) {
     // and widen the lens so the whole floor still fits in frame
     if (id === 'overview' && camera.aspect < 1.05) {
       dist *= Math.min(1.45, Math.max(1, 0.95 / camera.aspect));
+    } else if (camera.aspect < 1.05) {
+      // interior views on a portrait phone: widen the lens rather than moving the
+      // camera back, which would push it through a wall
+      fov = Math.min(82, fov + (1.05 - camera.aspect) * 30);
     }
     return {
       target,
