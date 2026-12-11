@@ -342,9 +342,9 @@ export function createScene({ canvas, onFrame, onQuality, onError }) {
   // daylight through the south glass: a soft gradient card outside
   const dayTex = canvasTexture(256, 128, (g, w, h) => {
     const grad = g.createLinearGradient(0, 0, 0, h);
-    grad.addColorStop(0, '#8fb7d8');
-    grad.addColorStop(0.55, '#5d7f9e');
-    grad.addColorStop(1, '#22303f');
+    grad.addColorStop(0, '#d3e4da');
+    grad.addColorStop(0.55, '#8ea79c');
+    grad.addColorStop(1, '#26302c');
     g.fillStyle = grad;
     g.fillRect(0, 0, w, h);
   });
