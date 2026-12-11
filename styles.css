@@ -52,7 +52,7 @@ body::before {
   background:
     radial-gradient(1100px 620px at 78% -8%, rgba(47, 208, 122, 0.16), transparent 62%),
     radial-gradient(760px 520px at 4% 24%, rgba(30, 70, 55, 0.10), transparent 65%),
-    radial-gradient(900px 700px at 50% 118%, rgba(30, 80, 160, 0.12), transparent 60%);
+    radial-gradient(900px 700px at 50% 118%, rgba(32, 122, 84, 0.12), transparent 60%);
 }
 
 img, svg, canvas { display: block; max-width: 100%; }
@@ -458,7 +458,7 @@ button { font: inherit; color: inherit; }
 .plan-zone:hover polygon { fill: rgba(47, 208, 122, 0.13); stroke: rgba(190, 245, 215, 0.7); }
 .plan-zone.is-active polygon { fill: rgba(47, 208, 122, 0.18); stroke: var(--accent-hot); }
 .plan-label {
-  fill: rgba(190, 215, 245, 0.75);
+  fill: rgba(205, 228, 212, 0.72);
   font-family: var(--font);
   font-size: 11px;
   font-weight: 600;
@@ -566,7 +566,7 @@ button { font: inherit; color: inherit; }
   position: absolute;
   inset: -7px;
   border-radius: 50%;
-  border: 1px solid rgba(140, 200, 255, 0.5);
+  border: 1px solid rgba(140, 230, 180, 0.5);
   animation: pulse 2.6s ease-out infinite;
 }
 @keyframes pulse {
@@ -590,7 +590,7 @@ button { font: inherit; color: inherit; }
   transition: opacity 0.25s, background 0.25s;
 }
 .hotspot:hover .hotspot-label, .hotspot:focus-visible .hotspot-label { opacity: 1; background: rgba(47, 208, 122, 0.45); }
-.hotspot.is-active .hotspot-label { opacity: 1; background: rgba(47, 208, 122, 0.6); border-color: rgba(180, 220, 255, 0.7); }
+.hotspot.is-active .hotspot-label { opacity: 1; background: rgba(47, 208, 122, 0.6); border-color: rgba(190, 245, 210, 0.7); }
 
 .stage-badge {
   position: absolute;
@@ -666,7 +666,7 @@ button { font: inherit; color: inherit; }
 }
 .hs-panel-head button:hover { color: #fff; }
 .hs-panel h3 { font-size: 1.05rem; margin-bottom: 8px; color: #fff; }
-.hs-panel p { font-size: 0.84rem; color: #b6c4d4; margin-bottom: 10px; }
+.hs-panel p { font-size: 0.84rem; color: #b9c7c0; margin-bottom: 10px; }
 .hs-panel .panel-demo { font-size: 0.72rem; color: var(--muted-2); margin: 0; }
 .panel-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
 .panel-link {
@@ -789,7 +789,7 @@ button { font: inherit; color: inherit; }
   min-height: 118px;
   align-content: center;
   border-radius: var(--radius);
-  border: 1px dashed rgba(150, 190, 235, 0.22);
+  border: 1px dashed rgba(150, 214, 178, 0.22);
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent);
 }
 .coach-slot span { font-size: 0.95rem; font-weight: 600; color: var(--silver); }
@@ -1052,7 +1052,7 @@ button { font: inherit; color: inherit; }
   .stage-note { display: none; }
   .zoom-controls button { width: 30px; height: 30px; }
 }
-.hotspot-dot { width: 9px; height: 9px; background: #8cf3bf; box-shadow: 0 0 0 1px rgba(120,190,255,.85), 0 0 14px 3px rgba(47,125,255,.6); }
+.hotspot-dot { width: 9px; height: 9px; background: #8cf3bf; box-shadow: 0 0 0 1px rgba(150,235,185,.85), 0 0 14px 3px rgba(47,208,122,.6); }
 body.stage-focus .wa-fab { opacity: 0; transform: translateY(16px); pointer-events: none; }
 .plan-label { paint-order: stroke; stroke: rgba(5, 8, 13, 0.85); stroke-width: 3px; stroke-linejoin: round; fill: rgba(226, 240, 232, 0.94); font-size: 10px; }
 .plan-block polygon { stroke: rgba(190, 235, 212, 0.16); stroke-width: 0.6; }
