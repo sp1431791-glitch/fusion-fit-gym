@@ -1071,5 +1071,5 @@ body.stage-focus .wa-fab { opacity: 0; transform: translateY(16px); pointer-even
   .hs-panel .panel-demo { font-size: 0.66rem; }
   .panel-list { display: none; }
   .hs-panel-head { margin-bottom: 5px; }
-  .explore-stage { height: clamp(440px, 70vh, 700px); }
+  .explore-stage { height: clamp(400px, 56vh, 560px); }
 }
