@@ -205,7 +205,7 @@ export function createScene({ canvas, onFrame, onQuality, onError }) {
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x04070c);
-  scene.fog = new THREE.Fog(0x04070c, 46, 105);
+  scene.fog = new THREE.Fog(0x04070c, 62, 170);
 
   const env = makeEnv(renderer);
   scene.environment = env;
@@ -292,7 +292,7 @@ export function createScene({ canvas, onFrame, onQuality, onError }) {
   // perimeter walls (south wall has the entrance opening x -9.2..-6.4)
   box(hall, M.wall, W, H, T, 0, H / 2, -D / 2);            // north
   box(hall, M.wall, T, H, D, -W / 2, H / 2, 0);            // west
-  box(hall, M.wall, T, H, D, W / 2, H / 2, 0);             // east
+  cutaway.push(box(hall, M.wall, T, H, D, W / 2, H / 2, 0));  // east
   cutaway.push(box(hall, M.wall, 1.8, H, T, -10.1, H / 2, D / 2));        // south, left of door
   cutaway.push(box(hall, M.wall, 6.5, H, T, -3.15, H / 2, D / 2));        // south, door to glazing
   cutaway.push(box(hall, M.wall, 1.9, H, T, 10.05, H / 2, D / 2));        // south, east of glazing
@@ -697,17 +697,24 @@ export function createScene({ canvas, onFrame, onQuality, onError }) {
   let currentView = 'overview';
 
   function readView(id) {
-    const v = VIEWS[id] || VIEWS.overview;
+    const key = id === 'overview' && camera.aspect < 1.05 && VIEWS.overviewPortrait ? 'overviewPortrait' : id;
+    const v = VIEWS[key] || VIEWS.overview;
     const pos = new THREE.Vector3().fromArray(v.pos);
     const target = new THREE.Vector3().fromArray(v.target);
     const off = pos.clone().sub(target);
-    const dist = off.length();
+    let dist = off.length();
+    let fov = v.fov || 58;
+    // a portrait phone sees a narrow horizontal slice: pull the dollhouse back
+    // and widen the lens so the whole floor still fits in frame
+    if (id === 'overview' && camera.aspect < 1.05) {
+      dist *= Math.min(1.45, Math.max(1, 0.95 / camera.aspect));
+    }
     return {
       target,
       yaw: Math.atan2(off.x, off.z),
       pitch: Math.asin(THREE.MathUtils.clamp(off.y / dist, -1, 1)),
       dist,
-      fov: v.fov || 58
+      fov
     };
   }
 
@@ -803,7 +810,10 @@ export function createScene({ canvas, onFrame, onQuality, onError }) {
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
   }
-  const ro = new ResizeObserver(resize);
+  const ro = new ResizeObserver(() => {
+    resize();
+    if (currentView === 'overview') setView('overview', { animate: false });
+  });
   ro.observe(canvas.parentElement);
 
   // ---------- loop ----------
