@@ -200,7 +200,7 @@ export function createScene({ canvas, onFrame, onQuality, onError }) {
   renderer.setPixelRatio(quality.dpr);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.16;
+  renderer.toneMappingExposure = 1.28;
   renderer.shadowMap.enabled = false;
 
   const scene = new THREE.Scene();
@@ -673,7 +673,7 @@ export function createScene({ canvas, onFrame, onQuality, onError }) {
   }
 
   // ---------- lights ----------
-  scene.add(new THREE.HemisphereLight(0xdfe9e2, 0x0b0e0c, 0.72));
+  scene.add(new THREE.HemisphereLight(0xdfe9e2, 0x0b0e0c, 0.86));
   const key = new THREE.DirectionalLight(0xf7faf5, 2.0);
   key.position.set(-7, 14, 11);
   scene.add(key);
