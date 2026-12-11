@@ -128,6 +128,11 @@ export function initExplorer(root) {
     } else {
       highlightPlan(id);
     }
+    // on a phone the stage can be taller than the space under the header:
+    // bring the whole stage into view so the detail sheet is never cut off
+    if (window.innerWidth <= 820) {
+      stage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
   }
 
   // ---------- plan view ----------
