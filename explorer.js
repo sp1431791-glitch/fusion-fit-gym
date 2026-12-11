@@ -160,8 +160,8 @@ export function initExplorer(root) {
     });
     blocks.sort((a, b) => (a.x + a.z) - (b.x + b.z));
 
-    const TONE = { steel: '#7f93a8', iron: '#4c5a68', glass: '#3d6f9e', turf: '#22392e' };
-    const TONE_TOP = { steel: '#a9bccd', iron: '#69798a', glass: '#6fa8d8', turf: '#33544a' };
+    const TONE = { steel: '#7d8884', iron: '#4b5350', glass: '#5f7a6b', turf: '#22392e' };
+    const TONE_TOP = { steel: '#b3bcb8', iron: '#717b77', glass: '#9dc4ae', turf: '#3a5a4a' };
 
     const poly = (pts, fill, stroke, extra = '') =>
       `<polygon points="${pts.map((p) => p.map((n) => n.toFixed(1)).join(',')).join(' ')}" fill="${fill}" ${stroke ? `stroke="${stroke}" stroke-width="0.8"` : ''} ${extra}/>`;
@@ -177,7 +177,7 @@ export function initExplorer(root) {
       const x0 = r.x, z0 = r.z, x1 = r.x + r.w, z1 = r.z + r.d;
       const pts = [iso(x0, 0.01, z0), iso(x1, 0.01, z0), iso(x1, 0.01, z1), iso(x0, 0.01, z1)];
       svg += `<g class="plan-zone" data-zone="${z.id}">` +
-        poly(pts, 'rgba(90,150,255,0.055)', 'rgba(120,180,255,0.28)') +
+        poly(pts, 'rgba(47,208,122,0.05)', 'rgba(150,225,185,0.26)') +
         `</g>`;
     }
 
@@ -203,7 +203,7 @@ export function initExplorer(root) {
       const top = [iso(x0, wallH, z0), iso(x1, wallH, z0), iso(x1, wallH, z1), iso(x0, wallH, z1)];
       const front = [iso(x0, 0, z1), iso(x1, 0, z1), iso(x1, wallH, z1), iso(x0, wallH, z1)];
       const right = [iso(x1, 0, z0), iso(x1, 0, z1), iso(x1, wallH, z1), iso(x1, wallH, z0)];
-      return `<g class="plan-wall">${poly(right, '#2a3646', 'rgba(0,0,0,0.3)')}${poly(front, '#2a3646', 'rgba(0,0,0,0.3)')}${poly(top, '#3d4b5d', 'rgba(150,200,255,0.4)')}</g>`;
+      return `<g class="plan-wall">${poly(right, '#2b3330', 'rgba(0,0,0,0.3)')}${poly(front, '#2b3330', 'rgba(0,0,0,0.3)')}${poly(top, '#48524d', 'rgba(190,235,210,0.38)')}</g>`;
     };
     const hw = HALL.w / 2, hd = HALL.d / 2;
     svg += wallSeg(-hw, -hd, hw, -hd) + wallSeg(-hw, hd, hw, hd) + wallSeg(-hw, -hd, -hw, hd) + wallSeg(hw, -hd, hw, hd);
@@ -230,7 +230,7 @@ export function initExplorer(root) {
 
     planHost.innerHTML = `<svg viewBox="${minX.toFixed(0)} ${minY.toFixed(0)} ${w.toFixed(0)} ${h.toFixed(0)}" role="img" aria-label="Isometric concept plan of a single-level gym layout">
       <defs><linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#0d1622"/><stop offset="1" stop-color="#070b11"/>
+        <stop offset="0" stop-color="#101511"/><stop offset="1" stop-color="#060807"/>
       </linearGradient></defs>
       <g class="plan-shift">${svg}</g>
     </svg>`;
