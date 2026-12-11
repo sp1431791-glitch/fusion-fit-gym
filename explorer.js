@@ -169,7 +169,7 @@ export function initExplorer(root) {
     let svg = '';
     // hall floor
     const c = [iso(-HALL.w / 2, 0, -HALL.d / 2), iso(HALL.w / 2, 0, -HALL.d / 2), iso(HALL.w / 2, 0, HALL.d / 2), iso(-HALL.w / 2, 0, HALL.d / 2)];
-    svg += poly(c, 'url(#floorGrad)', 'rgba(120,170,230,0.45)');
+    svg += poly(c, 'url(#floorGrad)', 'rgba(72,164,120,0.45)');
 
     // zone floors
     for (const z of ZONES) {
@@ -190,7 +190,7 @@ export function initExplorer(root) {
       svg += `<g class="plan-block">` +
         poly(right, TONE[b.tone] || TONE.iron, 'rgba(0,0,0,0.25)') +
         poly(front, TONE[b.tone] || TONE.iron, 'rgba(0,0,0,0.25)') +
-        poly(top, TONE_TOP[b.tone] || TONE_TOP.iron, 'rgba(180,215,255,0.35)') +
+        poly(top, TONE_TOP[b.tone] || TONE_TOP.iron, 'rgba(200,236,216,0.35)') +
         `</g>`;
     }
 
