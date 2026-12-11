@@ -25,7 +25,7 @@ export const HALL = { w: 22, d: 14, h: 4.15 };
 // Camera views: position and look-at target, in metres.
 export const VIEWS = {
   overview:   { pos: [1.2, 12.4, 21.0], target: [0.0, 0.2, -1.0], fov: 42 },
-  overviewPortrait: { pos: [23.5, 11.0, 1.2], target: [-1.5, 0.5, -0.6], fov: 56 },
+  overviewPortrait: { pos: [21.6, 8.2, 1.0], target: [-1.2, 0.9, -0.3], fov: 58 },
   reception:  { pos: [-5.0, 2.05, 6.3], target: [-9.6, 1.15, 3.5], fov: 62 },
   strength:   { pos: [3.4, 2.05, 1.3],  target: [-1.2, 1.10, -5.2], fov: 62 },
   cardio:     { pos: [-3.3, 2.15, 1.5],  target: [0.9, 0.95, 6.1],  fov: 64 },
