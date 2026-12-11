@@ -27,7 +27,7 @@ export const VIEWS = {
   overview:   { pos: [1.2, 12.4, 21.0], target: [0.0, 0.2, -1.0], fov: 42 },
   reception:  { pos: [-5.0, 2.05, 6.3], target: [-9.6, 1.15, 3.5], fov: 62 },
   strength:   { pos: [3.4, 2.05, 1.3],  target: [-1.2, 1.10, -5.2], fov: 62 },
-  cardio:     { pos: [2.1, 2.05, 2.6],  target: [-2.5, 1.05, 6.2],  fov: 62 },
+  cardio:     { pos: [-3.3, 2.15, 1.5],  target: [0.9, 0.95, 6.1],  fov: 64 },
   functional: { pos: [2.6, 2.05, 2.2],  target: [7.6, 1.00, 4.8],   fov: 62 },
   locker:     { pos: [-6.2, 2.05, 0.3],  target: [-10.0, 1.15, -4.6], fov: 62 }
 };
